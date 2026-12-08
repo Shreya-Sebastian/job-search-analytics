@@ -3,3 +3,9 @@ figures/
 .venv/
 __pycache__/
 *.pyc
+
+# dbt
+target/
+dbt_target/
+dbt_packages/
+logs/

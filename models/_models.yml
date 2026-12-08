@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_jobs
+    description: One clean row per listing, with the pipeline step it reached.
+    columns:
+      - name: job_id
+        description: JobAgent's listing id.
+        data_tests: [not_null, unique]
+
+  - name: stg_events
+    description: The event stream, one activity per row, with the best timestamp and its basis.
+    columns:
+      - name: event_at
+        description: Best available event time (email date for gmail events, else the system time).
+        data_tests: [not_null]
+      - name: time_basis
+        description: Where event_at came from.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["email_date", "ingested", "system"]
+
+  - name: stg_applications
+    description: The hand-labelled applications since April 2026 (source of truth).
+    columns:
+      - name: outcome
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["invite", "assess", "no", "wait"]
+
+  - name: event_log
+    description: The process-mining event log. One row per activity, keyed by case.
+    columns:
+      - name: case_id
+        description: The job / application the event belongs to.
+        data_tests: [not_null]
+      - name: event_at
+        data_tests: [not_null]
+
+  - name: fct_listings
+    description: One row per crawled listing with its furthest funnel step.
+    columns:
+      - name: job_id
+        data_tests: [not_null, unique]
+
+  - name: fct_applications
+    description: One row per application, with timing where it is linked to a listing.
+    columns:
+      - name: outcome
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["invite", "assess", "no", "wait"]

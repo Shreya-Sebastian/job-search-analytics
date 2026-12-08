@@ -1,0 +1,17 @@
+# Run dbt from the project root with:  dbt build --profiles-dir .
+# The JobAgent export is attached read-only; the built marts live in a
+# gitignored DuckDB file, so nothing here touches the raw sources.
+jsa:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/marts/jsa.duckdb
+      threads: 4
+      extensions:
+        - sqlite
+      attach:
+        - path: data/raw/jobagent-history.sqlite
+          type: sqlite
+          alias: ja
+          read_only: true

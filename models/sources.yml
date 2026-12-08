@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: jobagent
+    description: >
+      JobAgent's history export (SQLite), attached read-only as `ja`. One row
+      per job it has ever seen, plus an event stream, emails and attached documents.
+    database: ja
+    schema: main
+    tables:
+      - name: jobs
+        description: Every listing JobAgent has seen, with its score, status and close reason.
+      - name: events
+        description: The event stream. One row per status change, email, document, note or close.
+      - name: emails
+        description: Emails JobAgent read from the mailbox, each classified and linked to a job.
+      - name: documents
+        description: Documents attached to a job. Not used in any model here.
+      - name: runs
+        description: Each crawl or refresh run, with its trigger and summary.
+      - name: settings
+        description: JobAgent settings at export time (score thresholds, home country, export time).

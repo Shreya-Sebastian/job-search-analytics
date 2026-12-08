@@ -1,12 +1,20 @@
-"""Loading the JobAgent history export and the hand-labelled applications."""
+"""Loading the JobAgent history export and the hand-labelled applications.
+
+Two ways in. The sqlite/csv helpers read the raw export directly (what the first
+funnels were built on). The marts helpers read the DuckDB warehouse that the dbt
+pipeline builds (`dbt build`), which is where the cleaned event log and the fact
+tables live. New analysis should read the marts.
+"""
 import sqlite3
 from pathlib import Path
 
+import duckdb
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "data" / "raw" / "jobagent-history.sqlite"
 LABELS = ROOT / "data" / "labels" / "applications.csv"
+MARTS = ROOT / "data" / "marts" / "jsa.duckdb"
 
 # Listings JobAgent found itself. Gmail rows are applications it learned about from the mailbox,
 # manual rows are ones added by hand: neither went through its filters or scoring.
@@ -52,3 +60,25 @@ def applications() -> pd.DataFrame:
     df = pd.read_csv(LABELS, dtype={"job_id": "Int64"})
     df["replied"] = df["replied"].astype(bool)
     return df
+
+
+# --------------------------------------------------------------- the dbt marts
+
+def marts() -> duckdb.DuckDBPyConnection:
+    """A read-only connection to the DuckDB warehouse the dbt pipeline builds."""
+    if not MARTS.exists():
+        raise FileNotFoundError(f"{MARTS} is missing. Build it first with `dbt build --profiles-dir .`.")
+    return duckdb.connect(str(MARTS), read_only=True)
+
+
+def table(name: str) -> pd.DataFrame:
+    """A whole mart or staging table as a DataFrame, e.g. table('event_log')."""
+    with marts() as con:
+        return con.execute(f"SELECT * FROM {name}").fetchdf()
+
+
+def event_log(application_journeys_only: bool = True) -> pd.DataFrame:
+    """The process-mining event log, ordered in time, ready to format for pm4py."""
+    where = "WHERE in_application_journey" if application_journeys_only else ""
+    with marts() as con:
+        return con.execute(f"SELECT * FROM event_log {where} ORDER BY case_id, event_at").fetchdf()

@@ -1,0 +1,19 @@
+name: jsa
+version: "0.1.0"
+profile: jsa
+config-version: 2
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+# The data is private, so no anonymous usage stats leave the machine.
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  jsa:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

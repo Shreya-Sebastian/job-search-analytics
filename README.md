@@ -1,17 +1,44 @@
 # Job search analytics
 
-Process mining on my own job search, from JobAgent's history export plus hand labels.
+Process mining and analytics on my own job search, built from a JobAgent
+history export plus hand labels. I treat the search as a process: each
+application is a case, and its status changes over time are the events.
+
+## How it fits together
+
+```
+raw export (SQLite)  ─┐
+hand labels (CSV)    ─┴─►  dbt + DuckDB  ─►  marts  ─►  process mining (pm4py)
+                                                     └►  analyses + figures
+```
+
+- **Pipeline (`dbt` + DuckDB).** `dbt build` reads the raw export (attached
+  read-only) and the hand-labelled applications, then builds a small set of
+  tested models into a DuckDB warehouse:
+  - staging: `stg_jobs`, `stg_events`, `stg_applications`
+  - marts: `event_log` (the cleaned event log), `fct_listings` (the funnel),
+    `fct_applications` (one row per application, with timing)
+- **Process mining (`pm4py`).** `jsa/mining.py` discovers the status lifecycle
+  of an application (interested → applied → interview → a decision), with the
+  frequency of each step and the median time between steps.
+- **Figures.** `scripts/` renders the process map and the funnels.
 
 ## Data (kept out of git)
 
-- `data/raw/jobagent-history.sqlite`: download it from JobAgent at `/api/export/history.sqlite`.
-- `data/labels/applications.csv`: every application since April 2026, labelled by hand from the board and the mailbox.
-  Columns: kind, field, employer type, channel, outcome (`invite`, `assess`, `no`, `wait`), whether the employer replied,
-  period, whether JobAgent found the listing, and the JobAgent job id where there is one.
+- `data/raw/jobagent-history.sqlite`: the JobAgent export, from `/api/export/history.sqlite`.
+- `data/labels/applications.csv`: every application since April 2026, labelled by hand.
 
-## Charts
+A note on data quality, since it shapes the analysis: JobAgent read a large
+batch of Gmail messages in one backfill, so the stored time of a Gmail event is
+when it was ingested, not when the email arrived. The staging layer parses the
+email's own date from the text and flags the basis of every timestamp, and the
+timing analysis only trusts steps whose dates run forwards.
 
-`uv run python scripts/funnels.py` writes two funnels to `figures/`:
+## Run it
 
-- `funnel-listings.png`: what happened to every listing JobAgent found, from the crawl to a first conversation.
-- `funnel-applications.png`: every application since April, from applying to a first conversation.
+```bash
+uv sync
+uv run dbt build --profiles-dir .          # build and test the marts
+uv run python scripts/process_mining.py    # figures/process-map.png
+uv run python scripts/funnels.py           # figures/funnel-*.png
+```
