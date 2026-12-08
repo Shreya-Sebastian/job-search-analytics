@@ -32,9 +32,17 @@ hand labels (CSV)    ─┴─►  dbt + DuckDB  ─►  marts  ─►  process 
 - **Figures.** `scripts/` renders the process map, the funnels and the analyses.
 - **Power BI (`powerbi/`).** The same marts as a Power BI report: the semantic
   model as code (`model.tmdl`), the measures (`measures.dax`) and a build guide.
+- **Spotfire (`spotfire/`).** The same marts in Spotfire, with the significance
+  test as a Python data function (`reply_test.py`) that runs inside the tool.
+- **Alteryx (`alteryx/`).** The un-enriched facts blended and aggregated in an
+  Alteryx Designer workflow, which derives the bands, rates and funnel itself.
 - **Lakehouse (`databricks/`).** The same data as a Delta Lake medallion
   lakehouse (bronze/silver/gold) via `scripts/build_lakehouse.py`, with a PySpark
   notebook for Databricks Free Edition alongside.
+
+The BI-tool kits read the same dbt build, so their numbers agree. Each exporter
+writes a gitignored data folder: `export_powerbi.py`, `export_spotfire.py`,
+`export_alteryx.py`.
 
 ## Data (kept out of git)
 

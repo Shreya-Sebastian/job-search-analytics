@@ -10,3 +10,5 @@ dbt_target/
 dbt_packages/
 logs/
 powerbi/data/
+spotfire/data/
+alteryx/data/
