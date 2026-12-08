@@ -18,12 +18,17 @@ hand labels (CSV)    ─┴─►  dbt + DuckDB  ─►  marts  ─►  process 
   - staging: `stg_jobs`, `stg_events`, `stg_applications`
   - marts: `event_log` (the cleaned event log), `fct_listings` (the funnel),
     `fct_applications` (one row per application, with timing)
-- **Process mining (`pm4py`).** `jsa/mining.py` discovers the status lifecycle
-  of an application (interested → applied → interview → a decision), with the
-  frequency of each step and the median time between steps.
-- **Analyses.** `scripts/analyses.py` reads the marts and asks three questions:
-  does the fit score predict a reply, how fast a reply comes when it comes, and
-  where applications and first conversations come from.
+- **Process mining (`pm4py`).** `jsa/mining.py` rebuilds how an application
+  actually moves from the recorded timestamps, not how it is meant to, then looks
+  for the slow steps, the rework loops and the skipped stages: the status
+  lifecycle (interested → applied → interview → a decision), with the frequency
+  of each step and the median time between steps.
+- **Analyses.** `scripts/analyses.py` reads the marts and draws what happened:
+  the fit score against replies, how fast a reply comes, and where applications
+  and conversations come from.
+- **Insights (`INSIGHTS.md`).** The other half, kept as its own section: *why*
+  it happened (root cause and statistics), *what I would change*, and *what the
+  change is worth*. The evidence is in `scripts/insights.py`.
 - **Figures.** `scripts/` renders the process map, the funnels and the analyses.
 
 ## Data (kept out of git)
@@ -44,5 +49,6 @@ uv sync
 uv run dbt build --profiles-dir .          # build and test the marts
 uv run python scripts/process_mining.py    # figures/process-map.png
 uv run python scripts/analyses.py          # figures/score-validation.png, time-to-reply.png, source-value.png
+uv run python scripts/insights.py          # figures/reply-by-score.png + the evidence for INSIGHTS.md
 uv run python scripts/funnels.py           # figures/funnel-*.png
 ```

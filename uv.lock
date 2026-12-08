@@ -636,6 +636,7 @@ dependencies = [
     { name = "plotly" },
     { name = "pm4py" },
     { name = "polars" },
+    { name = "scipy" },
 ]
 
 [package.metadata]
@@ -647,6 +648,7 @@ requires-dist = [
     { name = "plotly", specifier = ">=7.2.0" },
     { name = "pm4py", specifier = ">=2.7.23.16" },
     { name = "polars", specifier = ">=2.2.0" },
+    { name = "scipy", specifier = ">=1.18.1" },
 ]
 
 [[package]]
