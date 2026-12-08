@@ -27,6 +27,9 @@ hand labels (CSV)    ─┴─►  dbt + DuckDB  ─►  marts  ─►  process 
   the fit score against replies, how fast a reply comes, where applications and
   conversations come from, which attributes of an application precede a first
   conversation, and how trustworthy the process log is before mining it.
+- **Classifier evaluation (`scripts/email_eval.py`).** A confusion matrix of
+  JobAgent's automatic email status against each email's true intent, read by
+  hand; the ground-truth labels live in `data/labels/email_truth.csv`.
 - **Insights (`INSIGHTS.md`).** The other half, kept as its own section: *why*
   it happened (root cause and statistics), *what I would change*, and *what the
   change is worth*. The evidence is in `scripts/insights.py`.
@@ -64,6 +67,7 @@ uv run dbt build --profiles-dir .          # build and test the marts
 uv run python scripts/process_mining.py    # figures/process-map.png
 uv run python scripts/analyses.py          # score-validation, time-to-reply, source-value, lead-indicators, pipeline-reliability
 uv run python scripts/insights.py          # figures/reply-by-score.png + the evidence for INSIGHTS.md
+uv run python scripts/email_eval.py        # figures/email-confusion.png (writes a draft truth CSV on first run)
 uv run python scripts/funnels.py           # figures/funnel-*.png
 uv run python scripts/build_lakehouse.py   # data/lakehouse/{bronze,silver,gold} Delta tables
 ```
