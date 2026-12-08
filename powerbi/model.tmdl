@@ -1,0 +1,213 @@
+// JobScope semantic model, as code (TMDL).
+//
+// This is the model behind the Power BI report: the four tables, their column
+// types, the M that loads them from the exported CSVs, and the measures. It is
+// a reference you can read, and it can be applied with Tabular Editor (paste as
+// a TMDL script) or used as the SemanticModel of a PBIP. If you would rather
+// click, BUILD.md rebuilds the same thing with Get Data and the measures.
+//
+// Set the DataFolder parameter to the folder holding the CSVs (powerbi/data).
+
+expression DataFolder = "C:\Users\me\jobscope\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+table applications
+	measure 'Applications' = COUNTROWS ( applications )
+	measure 'Replied' = CALCULATE ( [Applications], applications[responded] = TRUE () )
+	measure 'Reply Rate' = DIVIDE ( [Replied], [Applications] )
+		formatString: 0.0%
+	measure 'Positive Replies' = CALCULATE ( [Applications], applications[reply_worth_having] = TRUE () )
+	measure 'Conversations' = CALCULATE ( [Applications], applications[conversation] = TRUE () )
+	measure 'Conversation Rate' = DIVIDE ( [Conversations], [Applications] )
+		formatString: 0.0%
+	measure 'Avg Fit Score' = AVERAGE ( applications[score] )
+		formatString: 0
+	measure 'Median Days to Reply' = MEDIAN ( applications[days_to_response] )
+		formatString: 0
+
+	column job_id
+		dataType: int64
+		sourceColumn: job_id
+	column company
+		dataType: string
+		sourceColumn: company
+	column role
+		dataType: string
+		sourceColumn: role
+	column kind
+		dataType: string
+		sourceColumn: kind
+	column field
+		dataType: string
+		sourceColumn: field
+	column employer
+		dataType: string
+		sourceColumn: employer
+	column channel
+		dataType: string
+		sourceColumn: channel
+	column found_by
+		dataType: string
+		sourceColumn: found_by
+	column outcome
+		dataType: string
+		sourceColumn: outcome
+	column responded
+		dataType: boolean
+		sourceColumn: responded
+	column reply_worth_having
+		dataType: boolean
+		sourceColumn: reply_worth_having
+	column conversation
+		dataType: boolean
+		sourceColumn: conversation
+	column period
+		dataType: string
+		sourceColumn: period
+	column score
+		dataType: double
+		sourceColumn: score
+	column score_band
+		dataType: string
+		sourceColumn: score_band
+		sortByColumn: score_band_order
+	column score_band_order
+		dataType: int64
+		sourceColumn: score_band_order
+	column applied_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: applied_date
+	column response_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: response_date
+	column days_to_response
+		dataType: int64
+		sourceColumn: days_to_response
+	column days_to_decision
+		dataType: int64
+		sourceColumn: days_to_decision
+
+	partition applications = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\applications.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"job_id", Int64.Type}, {"company", type text}, {"role", type text}, {"kind", type text},
+				        {"field", type text}, {"employer", type text}, {"channel", type text}, {"found_by", type text},
+				        {"outcome", type text}, {"responded", type logical}, {"reply_worth_having", type logical},
+				        {"conversation", type logical}, {"period", type text}, {"score", type number},
+				        {"score_band", type text}, {"score_band_order", Int64.Type}, {"applied_date", type date},
+				        {"response_date", type date},
+				        {"days_to_response", Int64.Type}, {"days_to_decision", Int64.Type}})
+				in
+				    Typed
+
+table listings
+	measure 'Listings' = COUNTROWS ( listings )
+	measure 'Strong Matches' = CALCULATE ( [Listings], listings[strong] = TRUE () )
+	measure 'Applied Listings' = CALCULATE ( [Listings], listings[applied] = TRUE () )
+	measure 'Applied of Strong %' = DIVIDE ( [Applied Listings], [Strong Matches] )
+		formatString: 0.0%
+
+	column job_id
+		dataType: int64
+		sourceColumn: job_id
+	column company
+		dataType: string
+		sourceColumn: company
+	column title
+		dataType: string
+		sourceColumn: title
+	column source
+		dataType: string
+		sourceColumn: source
+	column score
+		dataType: double
+		sourceColumn: score
+	column found_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: found_date
+	column passed_rules
+		dataType: boolean
+		sourceColumn: passed_rules
+	column scored
+		dataType: boolean
+		sourceColumn: scored
+	column strong
+		dataType: boolean
+		sourceColumn: strong
+	column shortlisted
+		dataType: boolean
+		sourceColumn: shortlisted
+	column applied
+		dataType: boolean
+		sourceColumn: applied
+	column conversation
+		dataType: boolean
+		sourceColumn: conversation
+
+	partition listings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\listings.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"job_id", Int64.Type}, {"company", type text}, {"title", type text}, {"source", type text},
+				        {"score", type number}, {"found_date", type date}, {"passed_rules", type logical},
+				        {"scored", type logical}, {"strong", type logical}, {"shortlisted", type logical},
+				        {"applied", type logical}, {"conversation", type logical}})
+				in
+				    Typed
+
+table transitions
+	measure 'Cases on Step' = SUM ( transitions[cases] )
+	measure 'Median Days on Step' = AVERAGE ( transitions[median_days] )
+
+	column from_step
+		dataType: string
+		sourceColumn: from_step
+	column to_step
+		dataType: string
+		sourceColumn: to_step
+	column cases
+		dataType: int64
+		sourceColumn: cases
+	column median_days
+		dataType: double
+		sourceColumn: median_days
+
+	partition transitions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\transitions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"from_step", type text}, {"to_step", type text}, {"cases", Int64.Type}, {"median_days", type number}})
+				in
+				    Typed
+
+table funnel
+	measure 'Listings at Stage' = SUM ( funnel[listings] )
+
+	column stage
+		dataType: string
+		sourceColumn: stage
+	column listings
+		dataType: int64
+		sourceColumn: listings
+
+	partition funnel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\funnel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"stage", type text}, {"listings", Int64.Type}})
+				in
+				    Typed

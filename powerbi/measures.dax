@@ -1,0 +1,60 @@
+// =====================================================================
+// JobScope - DAX measures for the Power BI model
+// Add each with Modeling > New measure (paste one block at a time), or
+// apply the whole model from model.tmdl with Tabular Editor. See BUILD.md.
+// Tables: applications, listings, transitions, funnel.
+// =====================================================================
+
+// --- Applications (table: applications) ---
+
+Applications = COUNTROWS ( applications )
+
+Replied =
+CALCULATE ( [Applications], applications[responded] = TRUE () )
+
+Reply Rate =
+DIVIDE ( [Replied], [Applications] )
+
+Positive Replies =
+CALCULATE ( [Applications], applications[reply_worth_having] = TRUE () )
+
+Conversations =
+CALCULATE ( [Applications], applications[conversation] = TRUE () )
+
+Conversation Rate =
+DIVIDE ( [Conversations], [Applications] )
+
+Avg Fit Score =
+AVERAGE ( applications[score] )
+
+// days_to_response is blank where the dates are unreliable, so this is the
+// median over the reliable subset only.
+Median Days to Reply =
+MEDIAN ( applications[days_to_response] )
+
+// --- Listings (table: listings) ---
+
+Listings = COUNTROWS ( listings )
+
+Strong Matches =
+CALCULATE ( [Listings], listings[strong] = TRUE () )
+
+Applied Listings =
+CALCULATE ( [Listings], listings[applied] = TRUE () )
+
+// How many of the agent's "strong" matches I actually applied to.
+Applied of Strong % =
+DIVIDE ( [Applied Listings], [Strong Matches] )
+
+// --- Process flow (table: transitions) ---
+
+Cases on Step =
+SUM ( transitions[cases] )
+
+Median Days on Step =
+AVERAGE ( transitions[median_days] )
+
+// --- Funnel (table: funnel) ---
+
+Listings at Stage =
+SUM ( funnel[listings] )

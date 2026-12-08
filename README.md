@@ -30,6 +30,8 @@ hand labels (CSV)    ─┴─►  dbt + DuckDB  ─►  marts  ─►  process 
   it happened (root cause and statistics), *what I would change*, and *what the
   change is worth*. The evidence is in `scripts/insights.py`.
 - **Figures.** `scripts/` renders the process map, the funnels and the analyses.
+- **Power BI (`powerbi/`).** The same marts as a Power BI report: the semantic
+  model as code (`model.tmdl`), the measures (`measures.dax`) and a build guide.
 
 ## Data (kept out of git)
 
