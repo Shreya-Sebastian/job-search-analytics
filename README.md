@@ -32,6 +32,9 @@ hand labels (CSV)    ─┴─►  dbt + DuckDB  ─►  marts  ─►  process 
 - **Figures.** `scripts/` renders the process map, the funnels and the analyses.
 - **Power BI (`powerbi/`).** The same marts as a Power BI report: the semantic
   model as code (`model.tmdl`), the measures (`measures.dax`) and a build guide.
+- **Lakehouse (`databricks/`).** The same data as a Delta Lake medallion
+  lakehouse (bronze/silver/gold) via `scripts/build_lakehouse.py`, with a PySpark
+  notebook for Databricks Free Edition alongside.
 
 ## Data (kept out of git)
 
@@ -53,4 +56,5 @@ uv run python scripts/process_mining.py    # figures/process-map.png
 uv run python scripts/analyses.py          # figures/score-validation.png, time-to-reply.png, source-value.png
 uv run python scripts/insights.py          # figures/reply-by-score.png + the evidence for INSIGHTS.md
 uv run python scripts/funnels.py           # figures/funnel-*.png
+uv run python scripts/build_lakehouse.py   # data/lakehouse/{bronze,silver,gold} Delta tables
 ```
