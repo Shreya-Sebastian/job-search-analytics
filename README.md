@@ -24,8 +24,9 @@ hand labels (CSV)    ─┴─►  dbt + DuckDB  ─►  marts  ─►  process 
   lifecycle (interested → applied → interview → a decision), with the frequency
   of each step and the median time between steps.
 - **Analyses.** `scripts/analyses.py` reads the marts and draws what happened:
-  the fit score against replies, how fast a reply comes, and where applications
-  and conversations come from.
+  the fit score against replies, how fast a reply comes, where applications and
+  conversations come from, which attributes of an application precede a first
+  conversation, and how trustworthy the process log is before mining it.
 - **Insights (`INSIGHTS.md`).** The other half, kept as its own section: *why*
   it happened (root cause and statistics), *what I would change*, and *what the
   change is worth*. The evidence is in `scripts/insights.py`.
@@ -61,7 +62,7 @@ timing analysis only trusts steps whose dates run forwards.
 uv sync
 uv run dbt build --profiles-dir .          # build and test the marts
 uv run python scripts/process_mining.py    # figures/process-map.png
-uv run python scripts/analyses.py          # figures/score-validation.png, time-to-reply.png, source-value.png
+uv run python scripts/analyses.py          # score-validation, time-to-reply, source-value, lead-indicators, pipeline-reliability
 uv run python scripts/insights.py          # figures/reply-by-score.png + the evidence for INSIGHTS.md
 uv run python scripts/funnels.py           # figures/funnel-*.png
 uv run python scripts/build_lakehouse.py   # data/lakehouse/{bronze,silver,gold} Delta tables
