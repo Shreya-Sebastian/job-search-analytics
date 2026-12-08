@@ -21,7 +21,10 @@ hand labels (CSV)    ─┴─►  dbt + DuckDB  ─►  marts  ─►  process 
 - **Process mining (`pm4py`).** `jsa/mining.py` discovers the status lifecycle
   of an application (interested → applied → interview → a decision), with the
   frequency of each step and the median time between steps.
-- **Figures.** `scripts/` renders the process map and the funnels.
+- **Analyses.** `scripts/analyses.py` reads the marts and asks three questions:
+  does the fit score predict a reply, how fast a reply comes when it comes, and
+  where applications and first conversations come from.
+- **Figures.** `scripts/` renders the process map, the funnels and the analyses.
 
 ## Data (kept out of git)
 
@@ -40,5 +43,6 @@ timing analysis only trusts steps whose dates run forwards.
 uv sync
 uv run dbt build --profiles-dir .          # build and test the marts
 uv run python scripts/process_mining.py    # figures/process-map.png
+uv run python scripts/analyses.py          # figures/score-validation.png, time-to-reply.png, source-value.png
 uv run python scripts/funnels.py           # figures/funnel-*.png
 ```
