@@ -48,6 +48,9 @@ The BI-tool kits read the same dbt build, so their numbers agree. Each exporter
 writes a gitignored data folder: `export_powerbi.py`, `export_spotfire.py`,
 `export_alteryx.py`.
 
+For the methods behind these parts, and the state of the art I track but did not
+need here, see [`docs/positioning.md`](docs/positioning.md).
+
 ## Data (kept out of git)
 
 - `data/raw/jobagent-history.sqlite`: the JobAgent export, from `/api/export/history.sqlite`.
