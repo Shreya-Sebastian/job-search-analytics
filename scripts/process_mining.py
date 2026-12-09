@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jsa import data, mining  # noqa: E402
+from jsa import data, mining
 
 FIG = data.ROOT / "figures"
 SERIES = "#257de0"
@@ -88,10 +88,10 @@ def draw(m: mining.Model) -> Path:
         lw = (1.0 + 4.5 * (freq / max_freq)) if forward else 0.9
         ax.annotate(
             "", xy=POS[b], xytext=POS[a],
-            arrowprops=dict(arrowstyle="-|>", lw=lw, shrinkA=30, shrinkB=30,
-                            connectionstyle=f"arc3,rad={rad}",
-                            color=SERIES if forward else MUTED,
-                            alpha=0.9 if forward else 0.45),
+            arrowprops={"arrowstyle": "-|>", "lw": lw, "shrinkA": 30, "shrinkB": 30,
+                            "connectionstyle": f"arc3,rad={rad}",
+                            "color": SERIES if forward else MUTED,
+                            "alpha": 0.9 if forward else 0.45},
             zorder=1,
         )
         if not forward:
@@ -101,7 +101,7 @@ def draw(m: mining.Model) -> Path:
         label = f"{freq}" + (f"   ~{days:.0f}d" if days is not None else "")
         ax.text(lx, ly, label, fontsize=8.5, color=SERIES, ha="center", va="center",
                 fontweight="bold", zorder=4,
-                bbox=dict(boxstyle="round,pad=0.14", fc=SURFACE, ec="none", alpha=0.9))
+                bbox={"boxstyle": "round,pad=0.14", "fc": SURFACE, "ec": "none", "alpha": 0.9})
 
     # nodes
     for act, (x, y) in POS.items():
@@ -117,7 +117,7 @@ def draw(m: mining.Model) -> Path:
     # start badge into 'interested'
     sx, sy = POS["interested"]
     ax.annotate("", xy=(sx - BOX_W / 2, sy), xytext=(sx - BOX_W / 2 - 0.35, sy),
-                arrowprops=dict(arrowstyle="-|>", color=INK_2, lw=1.6), zorder=1)
+                arrowprops={"arrowstyle": "-|>", "color": INK_2, "lw": 1.6}, zorder=1)
     ax.text(sx - BOX_W / 2 - 0.37, sy, "start", fontsize=8.5, color=INK_2, ha="right", va="center")
 
     fig.text(0.02, 0.965, "How an application actually moves, start to decision", fontsize=14,

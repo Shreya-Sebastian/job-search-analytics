@@ -9,11 +9,11 @@ directions, not laws.
 import sys
 from pathlib import Path
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jsa import data, mining, style  # noqa: E402
+from jsa import data, mining, style
 
 FIG = data.ROOT / "figures"
 style.apply_rc()
@@ -57,9 +57,8 @@ def score_validation() -> Path:
     style.frame(ax, grid_axis="x")
     style.titles(fig, "The fit score tracks fit, not who replies",
                  "Each dot is one application I had a JobAgent score for, by what came back.",
-                 "Scored applications only (n = %d). The highest-scored roles are mostly still open, "
-                 "not the ones\nthat replied, so a high score means a good match for me, not a likely answer."
-                 % len(df))
+                 f"Scored applications only (n = {len(df)}). The highest-scored roles are mostly still open, "
+                 "not the ones\nthat replied, so a high score means a good match for me, not a likely answer.")
     out = FIG / "score-validation.png"
     fig.savefig(out)
     plt.close(fig)
@@ -94,9 +93,9 @@ def time_to_reply() -> Path:
     longest_good = int(df.loc[df["group"] == "A reply worth having", "days_to_response"].max())
     style.titles(fig, "When a real reply comes, it comes fast",
                  "Days from applying to the first answer, for the applications whose dates are reliable.",
-                 "Reliable-date subset only (n = %d); the Gmail backfill makes other dates untrustworthy. "
-                 "Every reply\nworth having arrived within %d days, so long silence is the employer's no, "
-                 "not a slow yes." % (len(df), longest_good))
+                 f"Reliable-date subset only (n = {len(df)}); the Gmail backfill makes other dates untrustworthy. "
+                 f"Every reply\nworth having arrived within {longest_good} days, so long silence is the employer's no, "
+                 "not a slow yes.")
     out = FIG / "time-to-reply.png"
     fig.savefig(out)
     plt.close(fig)
@@ -137,8 +136,8 @@ def source_value() -> Path:
     ja_n = int((df["found_by"] == "jobagent").sum())
     style.titles(fig, "Where applications and first conversations come from",
                  "Every application since April, by the channel I applied through.",
-                 "I found %d of these myself and JobAgent found %d. Company sites carry the most volume "
-                 "and\nthe most conversations; Indeed punches above its weight on reply rate." % (self_n, ja_n))
+                 f"I found {self_n} of these myself and JobAgent found {ja_n}. Company sites carry the most volume "
+                 "and\nthe most conversations; Indeed punches above its weight on reply rate.")
     out = FIG / "source-value.png"
     fig.savefig(out)
     plt.close(fig)
@@ -197,7 +196,7 @@ def lead_indicators() -> Path:
     style.titles(fig, "What precedes a first conversation",
                  "First-conversation rate by attribute of the application, against the overall rate.",
                  "All 80 applications; levels with fewer than 5 are left out. Graduate programmes, AI roles and\n"
-                 "consultancies lead; who found the role and when I applied barely move it (both ~25% reply, flat).")
+                 "consultancies lead; who found the role barely moves it, nor does when I applied (both ~25% reply, flat).")
     out = FIG / "lead-indicators.png"
     fig.savefig(out)
     plt.close(fig)
@@ -249,9 +248,9 @@ def pipeline_reliability() -> Path:
 
     style.titles(fig, "How much of the process log can I trust",
                  "Two checks before mining: the basis of each event's timestamp, and whether each case moves forward.",
-                 "%d journey events and %d cases. The Gmail backfill stamps most events with ingest time, so timing "
-                 "uses\nonly the %d real email dates; the out-of-order cases are where a later email re-opened a case the "
-                 "agent had closed." % (total_ev, cases, trust))
+                 f"{total_ev} journey events, {cases} cases. The Gmail backfill stamps most events with ingest time, "
+                 f"so timing\nuses only the {trust} real email dates; the out-of-order cases are where a later email "
+                 "re-opened a case the agent had closed.")
     out = FIG / "pipeline-reliability.png"
     fig.savefig(out)
     plt.close(fig)

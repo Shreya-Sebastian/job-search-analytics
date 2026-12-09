@@ -23,12 +23,12 @@ is open, not tied to one engine.
 ## 2. The same build on Databricks (PySpark)
 
 `jobsearch_lakehouse.py` is a Databricks notebook that does the same thing in
-PySpark and Spark SQL, and charts the result. It runs on the free
+PySpark plus Spark SQL, then charts the result. It runs on the free
 [Databricks Free Edition](https://www.databricks.com/learn/free-edition).
 
 1. Make the CSVs: `uv run python scripts/export_powerbi.py` (writes `powerbi/data/`).
 2. In Databricks, create a Volume (Catalog > workspace > default > Create > Volume,
-   named `jobscope`) and upload `applications.csv` and `funnel.csv` to it.
+   named `jobscope`), then upload `applications.csv` and `funnel.csv` to it.
 3. Workspace > Import > File, and import `jobsearch_lakehouse.py`. It imports as a
    notebook (it is in Databricks source format).
 4. Check `DATA_PATH` in the first cell points at your Volume, attach the notebook
@@ -40,6 +40,6 @@ PySpark and Spark SQL, and charts the result. It runs on the free
 
 The local build is the Delta Lake format and the medallion design, which is the
 heart of a lakehouse, without Spark. The notebook is genuine PySpark on
-Databricks. So "Delta Lake" and "medallion architecture" are fair to claim from
+Databricks. So "Delta Lake" plus "medallion architecture" are fair to claim from
 the local work, and "Databricks (PySpark)" is fair once the notebook has run in
 the Free Edition workspace.

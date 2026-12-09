@@ -22,7 +22,7 @@ import pyarrow as pa
 from deltalake import DeltaTable, write_deltalake
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jsa import data, mining  # noqa: E402
+from jsa import data, mining
 
 LAKE = data.ROOT / "data" / "lakehouse"
 
@@ -39,8 +39,12 @@ def bronze() -> None:
     print("bronze (raw export):")
     with warnings.catch_warnings(), data.connect() as c:
         warnings.simplefilter("ignore")  # pandas prefers SQLAlchemy over a raw DBAPI connection
+        have = {r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         for name in ["jobs", "events", "emails", "documents", "runs"]:
-            _write("bronze", name, pd.read_sql(f"SELECT * FROM {name}", c))
+            if name in have:
+                _write("bronze", name, pd.read_sql(f"SELECT * FROM {name}", c))
+            else:
+                print(f"  bronze/{name:20} not in this export, skipped")
     _write("bronze", "applications_labelled", data.applications())
 
 
@@ -93,7 +97,7 @@ def verify() -> None:
         for s, n in rows:
             print(f"    {s:18} {n}")
         con.close()
-    except Exception as exc:  # the delta extension may be unavailable offline
+    except Exception as exc:  # noqa: BLE001  (delta extension may be unavailable offline; report, never crash)
         print(f"  (DuckDB delta cross-read skipped: {type(exc).__name__})")
 
 

@@ -9,12 +9,12 @@ Writes figures/reply-by-score.png and prints the numbers INSIGHTS.md cites.
 import sys
 from pathlib import Path
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jsa import data, style  # noqa: E402
+from jsa import data, style
 
 FIG = data.ROOT / "figures"
 style.apply_rc()
@@ -39,7 +39,7 @@ def evidence() -> dict:
     )
     rep = scored.loc[scored["replied"], "score"]
     nor = scored.loc[~scored["replied"], "score"]
-    u, p = stats.mannwhitneyu(rep, nor, alternative="two-sided")
+    _u, p = stats.mannwhitneyu(rep, nor, alternative="two-sided")
 
     timed = apps[apps["days_to_response"].notna() & (apps["days_to_response"] >= 0)]
     pos = timed.loc[timed["outcome"].isin(["invite", "assess"]), "days_to_response"]
@@ -75,9 +75,9 @@ def reply_by_score_fig(ev: dict) -> Path:
     style.titles(
         fig, "The roles I was the best fit for replied the least",
         "Applications split by JobAgent's fit score, by whether the employer replied at all.",
-        "Scored applications only (n = %d). The gap is unlikely to be chance: the no-reply group scored higher "
-        "than the\nreplied group (medians %.0f vs %.0f, Mann-Whitney p = %.2f)."
-        % (len(ev["scored"]), ev["nor_med"], ev["rep_med"], ev["mwu_p"]),
+        f"Scored applications only (n = {len(ev['scored'])}). The gap is unlikely to be chance: the no-reply group "
+        f"scored higher than the\nreplied group (medians {ev['nor_med']:.0f} vs {ev['rep_med']:.0f}, "
+        f"Mann-Whitney p = {ev['mwu_p']:.2f}).",
     )
     out = FIG / "reply-by-score.png"
     fig.savefig(out)

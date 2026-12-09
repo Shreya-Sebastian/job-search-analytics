@@ -1,8 +1,8 @@
 # Building the Spotfire analysis
 
-This builds a Spotfire analysis on the job-search marts: a process-and-funnel
-**Overview** page, and an **Insights** page whose headline stat is computed by a
-Python data function inside Spotfire. The tool is Spotfire (the cloud trial at
+This builds a Spotfire analysis on the job-search marts: an **Overview** page of
+the process plus the funnel, and an **Insights** page whose headline stat is
+computed by a Python data function inside Spotfire. The tool is Spotfire (the cloud trial at
 spotfire.cloud.tibco.com works; so does Spotfire Analyst on Windows).
 
 The point of doing this in Spotfire rather than repeating the Power BI build is
@@ -25,10 +25,10 @@ Upload them to the trial (or copy to the Windows machine).
 ## 1. Load the data
 
 File > Add Data Tables > Add > Local File, and add each of the four CSVs as its
-own table. Spotfire infers the types; check that `score` and `median_days` are
-Real, the `_date` columns are Date, and the flag columns (`responded`,
-`reply_worth_having`, `conversation`, the `listings` stage flags) come in as
-Boolean. Name the tables `applications`, `listings`, `transitions`, `funnel`.
+own table. Spotfire infers the types. Check `score` plus `median_days` as Real,
+the `_date` columns as Date. The flag columns (`responded`,
+`reply_worth_having`, `conversation`, the `listings` stage flags) should come in
+as Boolean. Name the tables `applications`, `listings`, `transitions`, `funnel`.
 
 ## 2. Two calculated columns (the custom-expression piece)
 
@@ -49,7 +49,7 @@ On the `applications` table, Insert > Calculated Column:
 - **Reply rate** is an aggregated expression you use straight on an axis, no
   column needed: `Avg(if([responded], 1, 0)) as [Reply rate]`.
 
-## 3. Page 1 — Overview
+## 3. Page 1: Overview
 
 - **Funnel (bar chart).** Data table `funnel`. X = `stage`, Y = `Sum(listings)`,
   sorted by `stage`. This is the found -> strong -> applied -> conversation
@@ -63,7 +63,7 @@ On the `applications` table, Insert > Calculated Column:
 - **Filters panel:** add `field` and `channel` from `applications` as list-box
   filters.
 
-## 4. Page 2 — Insights
+## 4. Page 2: Insights
 
 - **The headline (bar chart).** Data table `applications`. X = `score_band`,
   Y = two measures on the value axis: `Avg(if([responded],1,0))` as Reply rate,
@@ -77,7 +77,7 @@ On the `applications` table, Insert > Calculated Column:
 
 Tools > Register Data Functions > Script, language **Python**. Paste
 [`reply_test.py`](reply_test.py). Set it up as the file says: one input table
-`applications` (map columns `score` and `responded`), and two outputs, a table
+`applications` (map columns `score` plus `responded`), with two outputs, a table
 `result` and a string value `headline`.
 
 Run it. Put `result` on the Insights page as a table visualization, and drop

@@ -1,4 +1,7 @@
-data/
+data/*
+!data/marts/
+data/marts/*
+!data/marts/.gitkeep
 figures/
 .venv/
 __pycache__/

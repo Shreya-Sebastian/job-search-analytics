@@ -18,12 +18,12 @@ import re
 import sys
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jsa import data, style  # noqa: E402
+from jsa import data, style
 
 FIG = data.ROOT / "figures"
 TRUTH = data.ROOT / "data" / "labels" / "email_truth.csv"
@@ -64,6 +64,13 @@ def draft() -> pd.DataFrame:
     df["jobagent_status"] = df["new_status"].map(PRED)
     df[["subject", "summary"]] = df["detail"].apply(lambda d: pd.Series(_parse(d)))
     df["true_status"] = df["id"].map(TRUTH_DRAFT)
+    unknown = df["true_status"].isna()
+    if unknown.any():
+        # events this file has no hand label for (new emails, or the demo dataset):
+        # default to agreeing with the classifier, and say so, so they stand out for review
+        print(f"note: {int(unknown.sum())} events have no hand label yet; "
+              "their true_status defaults to the classifier's own call. Review them in the CSV.")
+        df.loc[unknown, "true_status"] = df.loc[unknown, "jobagent_status"]
     return df[["id", "job_id", "subject", "summary", "jobagent_status", "true_status"]]
 
 
@@ -113,9 +120,9 @@ def confusion(df: pd.DataFrame) -> Path:
     style.titles(fig, "Where the email classifier is right, and where it slips",
                  f"JobAgent's status from each email against the email's true intent. "
                  f"Accuracy {acc:.0%} ({correct} of {n}).",
-                 "The %d emails JobAgent set a status from (not the whole mailbox); true intent read by hand. "
+                 f"The {n} emails JobAgent set a status from (not the whole mailbox); true intent read by hand. "
                  "Green is\ncorrect. It never invents an interview or a yes; its slips are calling a soft invite or an "
-                 "\"under review\"\nnote too early, so it is safe on false positives but misses a few real openings." % n)
+                 "\"under review\"\nnote too early, so it is safe on false positives but misses a few real openings.")
     out = FIG / "email-confusion.png"
     fig.savefig(out)
     plt.close(fig)

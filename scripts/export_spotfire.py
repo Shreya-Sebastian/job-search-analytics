@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jsa import bi_export, data  # noqa: E402
+from jsa import bi_export, data
 
 if __name__ == "__main__":
     bi_export.write_tables(data.ROOT / "spotfire" / "data")

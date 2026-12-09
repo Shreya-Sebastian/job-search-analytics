@@ -18,3 +18,9 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[tool.ruff]
+line-length = 112
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "C4", "SIM", "RUF"]

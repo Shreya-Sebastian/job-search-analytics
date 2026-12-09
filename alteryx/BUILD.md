@@ -1,11 +1,11 @@
 # Building the Alteryx workflow
 
-This builds one Alteryx Designer workflow that takes the **un-enriched** facts
-and does the blending and aggregation itself: it derives the score bands, the
-reply rates, the funnel and a blended table. The tool is Alteryx Designer (the
+This builds one Alteryx Designer workflow that takes the **un-enriched** facts,
+then does the blending itself: it derives the score bands, the reply rates, the
+funnel and a blended table. The tool is Alteryx Designer (the
 Windows trial is 14 days and enough for this).
 
-Unlike the Power BI and Spotfire kits, which load tables dbt already shaped, this
+Unlike the Power BI or Spotfire kits, which load tables dbt already shaped, this
 one is the point of showing Alteryx: a readable left-to-right workflow of Input,
 Formula, Summarize, Transpose and Join tools instead of hand-written SQL.
 
@@ -18,14 +18,14 @@ uv run dbt build --profiles-dir .        # if the marts are not built yet
 uv run python scripts/export_alteryx.py  # writes alteryx/data/*.csv
 ```
 
-That writes `applications_raw.csv` (one row per application, raw outcome and
+That writes `applications_raw.csv` (one row per application, raw outcome plus
 score, no bands) and `listings_raw.csv` (one row per crawled listing, each stage
 as a 0/1 flag) to `alteryx/data/`. Real data, so the folder stays out of git.
 Copy it to the Windows machine.
 
 ## The workflow, three streams on one canvas
 
-### Stream A — reply rate by score band
+### Stream A: reply rate by score band
 
 1. **Input Data** -> `applications_raw.csv`.
 2. **Formula** -> add two columns.
@@ -47,7 +47,7 @@ Copy it to the Windows machine.
 
 This is the headline finding: the top-fit band has the lowest `reply_rate`.
 
-### Stream B — the listing funnel
+### Stream B: the listing funnel
 
 1. **Input Data** -> `listings_raw.csv`.
 2. **Summarize** -> Sum of `found`, `passed_rules`, `scored`, `strong`,
@@ -67,7 +67,7 @@ This is the headline finding: the top-fit band has the lowest `reply_rate`.
 5. **Sort** -> `stage` ascending.
 6. **Output Data** -> `funnel.csv`, with a **Browse**.
 
-### Stream C — blend applications onto their listing (the Join tool)
+### Stream C: blend applications onto their listing (the Join tool)
 
 1. Take the **Formula** output of Stream A (it still has one row per application)
    and the **Input** of Stream B.
@@ -91,7 +91,7 @@ you only want screenshots, or enabled to regenerate the CSVs.
 
 - The data is real, so `alteryx/data/`, the output CSVs and the `.yxmd` (which
   embeds the input paths) stay off git. For public screenshots, blank `company`
-  and `role` first, or screenshot only the band and funnel results, which carry
+  and `role` first, or screenshot only the band plus funnel results, which carry
   no company names.
 - The numbers here match the marts and the other kits, because the inputs come
   from the same dbt build; Alteryx just reproduces the shaping visually.

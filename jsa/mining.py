@@ -14,6 +14,7 @@ unreliable.
 """
 from __future__ import annotations
 
+import itertools
 from dataclasses import dataclass
 
 import pandas as pd
@@ -78,7 +79,7 @@ def discover(activities: list[str] | None = None) -> Model:
     ordered = log.sort_values(["case:concept:name", "time:timestamp", "_rank"])
     for _, g in ordered.groupby("case:concept:name"):
         rows = list(zip(g["concept:name"], g["time:timestamp"]))
-        for (a, ta), (b, tb) in zip(rows, rows[1:]):
+        for (a, ta), (b, tb) in itertools.pairwise(rows):
             days = (tb - ta).total_seconds() / 86400
             if days >= 0:
                 edge_days.setdefault((a, b), []).append(days)  # type: ignore[arg-type]

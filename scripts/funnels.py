@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, NullLocator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jsa import data  # noqa: E402
+from jsa import data
 
 FIG = data.ROOT / "figures"
 SERIES = "#257de0"     # slot 1, light mode
@@ -123,7 +123,7 @@ def application_funnel():
 
 
 def _day(iso: str) -> str:
-    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     return f"{int(iso[8:10])} {months[int(iso[5:7]) - 1]}"
 
 

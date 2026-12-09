@@ -60,7 +60,7 @@ definition makes the alert itself worth trusting.
 ## 3. A reply, when it comes, comes fast
 
 **Finding.** Among the applications whose dates are reliable, every reply worth
-having arrived within 9 days of applying (median 1 day). JobAgent only treats a
+having arrived within 9 days of applying (n = 5, median 1 day). JobAgent only treats a
 silent application as dead after 30 days.
 
 **Why.** Employers that act, act quickly. A long silence is a quiet no, not a
@@ -103,7 +103,7 @@ big corporates at 10%. The overall rate was 16%. Who found the role and when I
 applied barely moved it (both around 25% reply, flat). See
 `figures/lead-indicators.png`.
 
-**Why.** Graduate programmes and consultancies hire for potential and train on
+**Why.** Graduate programmes and consultancies hire for potential, then train on
 the job, so a fresh graduate with no years of experience clears their bar.
 Generic junior postings and big corporates often still screen on prior
 experience, where I have least to show, so they convert worst for me right now.

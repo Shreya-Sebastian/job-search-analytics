@@ -1,0 +1,43 @@
+# CI on the GitHub mirror: generate the demo dataset, build the marts, run every
+# script, then the quality gate. The job is guarded to GitHub's hosted runners,
+# so the Gitea copy of this repo never tries to run it on the home server.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    if: ${{ github.server_url == 'https://github.com' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        run: pip install uv
+      - name: Install the project
+        run: uv sync
+      - name: Lint
+        run: uvx ruff check jsa scripts
+      - name: Demo dataset
+        run: uv run python scripts/make_demo_data.py
+      - name: Build and test the marts
+        run: uv run dbt build --profiles-dir .
+      - name: Run every analysis script
+        run: |
+          uv run python scripts/process_mining.py
+          uv run python scripts/analyses.py
+          uv run python scripts/insights.py
+          uv run python scripts/funnels.py
+          uv run python scripts/email_eval.py
+          uv run python scripts/build_lakehouse.py
+          uv run python scripts/export_powerbi.py
+          uv run python scripts/export_spotfire.py
+          uv run python scripts/export_alteryx.py
+      - name: Quality gate
+        run: uv run python scripts/verify.py

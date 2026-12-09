@@ -27,10 +27,10 @@ then paste the contents of `model.tmdl` as a TMDL script and apply. Set the
 their types and all the measures come in at once. Skip to step 3.
 
 **Option B, by clicking.** Home > Get data > Text/CSV, and load each of the four
-CSVs. Power BI reads the headers and types; check that `responded`,
-`reply_worth_having`, `conversation` and the `listings` flags are **True/False**,
-`score` and `median_days` are **decimal**, and the `_date` columns are **date**.
-Then add the measures (step 2).
+CSVs. Power BI reads the headers plus types. Check that `responded`,
+`reply_worth_having`, `conversation` and the `listings` flags come in as
+**True/False**. Check `score` plus `median_days` as **decimal**, the `_date`
+columns as **date**. Then add the measures (step 2).
 
 ## 2. Add the measures (Option B only)
 
@@ -43,7 +43,7 @@ Set the format on the rate measures to percentage, and `Avg Fit Score` /
 Select `applications[score_band]`, then Column tools > Sort by column >
 `score_band_order`, so the bands read attainable → mid → top → unscored.
 
-## 4. Page 1 — Overview
+## 4. Page 1: Overview
 
 - **Cards (top row):** `Applications`, `Reply Rate`, `Conversations`,
   `Strong Matches`, `Applied of Strong %`.
@@ -53,7 +53,7 @@ Select `applications[score_band]`, then Column tools > Sort by column >
   Values = `Applications`.
 - **Slicers:** `applications[field]` and `applications[channel]`.
 
-## 5. Page 2 — Insights & process
+## 5. Page 2: Insights & process
 
 - **The headline (clustered bar):** Axis = `applications[score_band]`,
   Values = `Reply Rate` and `Conversation Rate`. Add a text box:

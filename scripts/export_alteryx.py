@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jsa import data  # noqa: E402
+from jsa import data
 
 OUT = data.ROOT / "alteryx" / "data"
 
