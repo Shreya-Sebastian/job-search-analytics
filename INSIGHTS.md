@@ -93,10 +93,38 @@ rather than acting on hard, and it is a reason to keep labelling outcomes by han
 
 ---
 
+## 5. The kind of role decides the conversation, not who found it
+
+**Finding.** Grouping all 80 applications by the kind of role, graduate
+programmes and traineeships reached a first conversation 38% of the time (9 of
+24), against 9% for roles posted as a generic junior opening (4 of 46). By
+employer, consultancies converted 27% (8 of 30), well above scale-ups at 12% and
+big corporates at 10%. The overall rate was 16%. Who found the role and when I
+applied barely moved it (both around 25% reply, flat). See
+`figures/lead-indicators.png`.
+
+**Why.** Graduate programmes and consultancies hire for potential and train on
+the job, so a fresh graduate with no years of experience clears their bar.
+Generic junior postings and big corporates often still screen on prior
+experience, where I have least to show, so they convert worst for me right now.
+
+**What I would change.** Weight the pipeline toward graduate programmes,
+traineeships and consultancies. Treat a generic junior posting at a big corporate
+as the lowest-priority bucket, however well it scores.
+
+**What it is worth.** At my overall 16% conversation rate, 24 applications to
+graduate programmes would be expected to yield about 4 conversations; they
+yielded 9. The same effort spent on generic junior roles yields less than half as
+many. This is the lever of insight 1 seen from the role side rather than the
+score side.
+
+---
+
 ## How I would know it worked
 
 Each recommendation has a number I can track as more applications land: the
 reply rate in each score band, the share of strong matches I actually apply to,
-the days from applying to a first answer, and the reply rate by channel. The
+the days from applying to a first answer, the conversation rate by kind of role,
+and the reply rate by channel. The
 pipeline rebuilds those on every refresh, so the next snapshot tests whether a
 change moved them.
