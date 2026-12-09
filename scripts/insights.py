@@ -25,7 +25,8 @@ def evidence() -> dict:
     apps = con.execute("SELECT * FROM fct_applications").fetchdf()
     funnel = con.execute("""
         SELECT count(*) found, sum(strong::int) strong,
-               sum(applied::int) applied, sum(conversation::int) convo
+               sum((strong and applied)::int) applied,
+               sum((strong and conversation)::int) convo
         FROM fct_listings""").fetchdf().iloc[0]
     con.close()
 

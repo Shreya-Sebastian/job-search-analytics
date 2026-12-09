@@ -40,8 +40,8 @@ mix is the highest-leverage change I can make.
 ## 2. Most "strong" matches never become an application
 
 **Finding.** Of every listing the agent crawled, 6,341 were found, 121 scored as
-strong, 22 of those became an application, and 5 became a first conversation. So
-I apply to only 18% of what the agent calls a strong match.
+strong, 21 of those became an application, and 5 became a first conversation. So
+I apply to only 17% of what the agent calls a strong match.
 
 **Why.** "Strong" is defined by the fit score alone, and insight 1 shows that
 score over-identifies roles worth chasing. On a closer read many strong alerts
@@ -51,7 +51,7 @@ are too senior, based abroad, or a poor practical fit, so I set them aside.
 response-likelihood signal into it, so a strong alert means "worth applying to"
 rather than "scores high".
 
-**What it is worth.** 99 of 121 strong alerts never led to an application. At a
+**What it is worth.** 100 of 121 strong alerts never led to an application. At a
 couple of minutes of triage each that is time I can reclaim, and a sharper
 definition makes the alert itself worth trusting.
 
