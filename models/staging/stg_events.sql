@@ -52,7 +52,7 @@ select
     case kind
         when 'status'   then new_status
         when 'email'    then 'email'
-        when 'document' then 'draft'
+        when 'document' then 'document'
         when 'closed'   then 'listing closed'
         when 'note'     then 'note'
         else kind

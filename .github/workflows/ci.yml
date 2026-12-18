@@ -23,7 +23,7 @@ jobs:
       - name: Install the project
         run: uv sync
       - name: Lint
-        run: uvx ruff check jsa scripts
+        run: uvx ruff check .
       - name: Demo dataset
         run: uv run python scripts/make_demo_data.py
       - name: Build and test the marts

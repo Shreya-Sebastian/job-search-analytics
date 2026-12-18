@@ -24,3 +24,8 @@ line-length = 112
 
 [tool.ruff.lint]
 extend-select = ["I", "UP", "C4", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# spark and display are injected by the Databricks runtime, the input tables by Spotfire.
+"databricks/*.py" = ["F821"]
+"spotfire/*.py" = ["F821"]

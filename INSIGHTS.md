@@ -33,7 +33,7 @@ toward attainable roles, not only aspirational ones.
 **What it is worth.** The reply rate roughly doubles in the attainable band
 (48% to 91%). Across the 36 scored applications that is the difference between
 about 17 replies and about 33. Even allowing for the small sample, shifting the
-mix is the highest-leverage change I can make.
+mix is the change most worth making.
 
 ---
 
@@ -115,8 +115,7 @@ as the lowest-priority bucket, however well it scores.
 **What it is worth.** At my overall 16% conversation rate, 24 applications to
 graduate programmes would be expected to yield about 4 conversations; they
 yielded 9. The same effort spent on generic junior roles yields less than half as
-many. This is the lever of insight 1 seen from the role side rather than the
-score side.
+many. This is insight 1 seen from the role side rather than the score side.
 
 ---
 
@@ -125,6 +124,5 @@ score side.
 Each recommendation has a number I can track as more applications land: the
 reply rate in each score band, the share of strong matches I actually apply to,
 the days from applying to a first answer, the conversation rate by kind of role,
-and the reply rate by channel. The
-pipeline rebuilds those on every refresh, so the next snapshot tests whether a
-change moved them.
+and the reply rate by channel. The pipeline rebuilds those on every refresh, so
+the next snapshot tests whether a change moved them.
